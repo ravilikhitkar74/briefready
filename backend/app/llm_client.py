@@ -39,9 +39,11 @@ class RawAIResult(BaseModel):
 def propose_items_with_gemini(text: str) -> list[AnalysisItem]:
     """Call Gemini with structured JSON output and validate returned items."""
     if not settings.gemini_api_key:
+        print("GEMINI ERROR: GEMINI_API_KEY is not configured.", flush=True)
         raise LLMClientError("GEMINI_API_KEY is not configured.")
 
     if not settings.gemini_model:
+        print("GEMINI ERROR: GEMINI_MODEL is not configured.", flush=True)
         raise LLMClientError("GEMINI_MODEL is not configured.")
 
     try:
@@ -56,16 +58,22 @@ def propose_items_with_gemini(text: str) -> list[AnalysisItem]:
             ),
         )
     except Exception as exc:
+        print(
+            f"GEMINI ERROR (model={settings.gemini_model}): {exc}",
+            flush=True,
+        )
         raise LLMClientError(f"Gemini API request failed: {exc}") from exc
 
     raw_text = getattr(response, "text", None)
     if not raw_text:
+        print("GEMINI ERROR: Gemini returned an empty response.", flush=True)
         raise LLMClientError("Gemini returned an empty response.")
 
     try:
         parsed_json = json.loads(raw_text)
         validated = RawAIResult.model_validate(parsed_json)
     except (json.JSONDecodeError, ValidationError) as exc:
+        print(f"GEMINI ERROR (invalid JSON): {exc} | raw={raw_text}", flush=True)
         raise LLMClientError(f"Gemini returned invalid structured JSON: {exc}") from exc
 
     proposed: list[AnalysisItem] = []
