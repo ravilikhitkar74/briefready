@@ -1,0 +1,42 @@
+export const SAMPLE_REQUESTS = [
+  {
+    id: 'messy',
+    title: '1. Messy One-Liner',
+    titleHi: '1. अस्पष्ट एक-लाइनर',
+    badge: 'Vague',
+    badgeHi: 'अस्पष्ट',
+    text: 'Hey! Need a modern, clean website built quickly for our startup. Should look super professional and user-friendly. Let us know asap!',
+  },
+  {
+    id: 'brand',
+    title: '2. Brand Redesign',
+    titleHi: '2. ब्रांड रीडिज़ाइन',
+    badge: 'Mixed',
+    badgeHi: 'मिश्रित',
+    text: 'We need a modern brand redesign and marketing site ready for launch on October 14th. It should look clean, work smoothly on mobile, and let us update blog posts quickly without a dev.',
+  },
+  {
+    id: 'ecommerce',
+    title: '3. E-Commerce Store',
+    titleHi: '3. ई-कॉमर्स स्टोर',
+    badge: 'Detailed',
+    badgeHi: 'विस्तृत',
+    text: 'Looking for an e-commerce store with 5 pages, checkout, and a blog. Our team will supply all photos and copy. We have a logo and Figma design system ready. Target launch date is November 25th, and it must pass Lighthouse accessibility and responsive checks.',
+  },
+  {
+    id: 'app',
+    title: '4. Mobile App MVP',
+    titleHi: '4. मोबाइल ऐप MVP',
+    badge: 'Unclear',
+    badgeHi: 'अधूरा',
+    text: 'Build a simple, fast, and intuitive mobile app prototype soon. It needs to be scalable and robust with a nice minimal design.',
+  },
+  {
+    id: 'chat',
+    title: '5. Chat-Style Dump',
+    titleHi: '5. चैट-स्टाइल मैसेज',
+    badge: 'Realistic',
+    badgeHi: 'वास्तविक',
+    text: 'hey quick thing - client wants a landing page + dashboard before Friday. they said make it engaging and flexible?? no logo yet, waiting on their team for text. can we ship something clean?',
+  },
+];
