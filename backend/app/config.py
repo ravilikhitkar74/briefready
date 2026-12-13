@@ -4,6 +4,8 @@ from dotenv import load_dotenv
 # Load variables from .env if present (does not fail if .env is missing)
 load_dotenv()
 
+DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+
 
 def _parse_int(value: str | None, default: int) -> int:
     """Safely parse an integer environment variable or fall back to default."""
@@ -30,7 +32,7 @@ class Settings:
         raw_key = os.getenv("GEMINI_API_KEY", "")
         self.gemini_api_key: str | None = raw_key.strip() or None
         raw_model = os.getenv("GEMINI_MODEL", "")
-        self.gemini_model: str | None = raw_model.strip() or None
+        self.gemini_model: str = raw_model.strip() or DEFAULT_GEMINI_MODEL
         self.max_input_chars: int = _parse_int(os.getenv("MAX_INPUT_CHARS"), 5000)
         self.allowed_origins: list[str] = _parse_origins(os.getenv("ALLOWED_ORIGINS"))
 
