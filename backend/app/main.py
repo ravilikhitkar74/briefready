@@ -1,9 +1,15 @@
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from app.config import settings
-from app.pipeline import run_analysis_pipeline, run_resolve_pipeline
+from app.ingestion import IngestError, MAX_FILE_BYTES
+from app.pipeline import (
+    run_analysis_pipeline,
+    run_file_analysis_pipeline,
+    run_resolve_pipeline,
+)
 from app.schemas import AnalyzeRequest, AnalyzeResponse, ResolveRequest, ResolveResponse
 
 # Create the FastAPI application instance
@@ -52,6 +58,27 @@ def analyze_request(payload: AnalyzeRequest) -> AnalyzeResponse:
         )
 
     return run_analysis_pipeline(raw_text)
+
+
+@app.post("/analyze-file", response_model=AnalyzeResponse)
+async def analyze_file_request(file: UploadFile = File(...)) -> AnalyzeResponse:
+    """Validate and analyze an uploaded .pdf, .docx, .txt, or .md file strictly in memory."""
+    try:
+        # Read at most MAX_FILE_BYTES + 1 so oversized uploads are rejected early
+        data = await file.read(MAX_FILE_BYTES + 1)
+    finally:
+        await file.close()
+
+    if len(data) > MAX_FILE_BYTES:
+        raise HTTPException(
+            status_code=413,
+            detail="File exceeds the 5 MB upload limit. Please upload a smaller file.",
+        )
+
+    try:
+        return await run_in_threadpool(run_file_analysis_pipeline, file.filename, data)
+    except IngestError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
 
 
 @app.post("/resolve", response_model=ResolveResponse)
