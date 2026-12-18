@@ -128,7 +128,7 @@ export function DisclosurePage({ lang = 'en' }) {
     ? [
         {
           label: 'AI रनटाइम API:',
-          desc: 'संरचित दावे निकालने के लिए बैकएंड पर Google Gemini API (gemini-2.5-flash) का उपयोग किया गया है।',
+          desc: 'संरचित दावे निकालने के लिए बैकएंड पर Google Gemini API (gemini-3.5-flash-lite) का उपयोग किया गया है।',
         },
         {
           label: 'AI विकास सहायता:',
@@ -150,7 +150,7 @@ export function DisclosurePage({ lang = 'en' }) {
     : [
         {
           label: 'AI Runtime API:',
-          desc: 'Google Gemini API (gemini-2.5-flash) used on the backend for structured claim extraction.',
+          desc: 'Google Gemini API (gemini-3.5-flash-lite) used on the backend for structured claim extraction.',
         },
         {
           label: 'AI Development Assistance:',
